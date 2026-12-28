@@ -12,6 +12,10 @@ lets you check recovery without a login, a remote site or a browser.
 | Worker restarted | Page seven requested again, then pages eight to ten |
 | Output checked | 11 requests, 100 unique IDs, zero missing or duplicate rows |
 
+**0.2.0a4 · Source alpha** &nbsp; [Try the demo](#try-the-source-checkout) ·
+[Explore the roadmap](ROADMAP.md) ·
+[Share your first run](https://github.com/juhyeonglee0409/gunsmith/issues/1)
+
 ## Where to start
 
 Use **macOS on Apple silicon** with CPython 3.12, 3.13 or 3.14 for the
@@ -123,6 +127,25 @@ before resuming it.
 - Omit `--keep` for automatic cleanup. Each saved run needs a new absolute
   destination without symlinks. Close workers first and remove only your
   disposable directory when finished. Treat raw results as sensitive.
+
+## How Core fits into Gunsmith
+
+**Your job → Core → your own output.** You can supply a job directly,
+resume it and check the result against an independent list of IDs.
+Core runs on its own. It is the only component available here today.
+
+| Component | What it helps with | Current status |
+|---|---|---|
+| **Core** | Run bounded jobs and recover saved progress | [Public source alpha](#try-the-source-checkout) |
+| **Charles** | Investigate an unfamiliar source and suggest a job | Internal diagnostic tool |
+| **Susan** | Check whether the evidence answers the original question | Internal review tool |
+| **Pearson** | Preserve eligible evidence and its history | Internal store |
+| **Arthur** | Run older collection instructions | Internal collector |
+| **Bridge** | Preview changes and apply the exact change a person approved | Internal tool |
+| **Hosea** | Coordinate human review and approval | Operating procedure |
+
+The [roadmap](ROADMAP.md) explains which connections still need testing,
+when we will review them and how your experience can guide the next choice.
 
 ## Project
 

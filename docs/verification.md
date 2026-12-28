@@ -14,10 +14,15 @@ installed a wheel rebuilt from the source distribution. Each base run
 checked 1,958 assertions. Each web run checked 1,915. The tests include
 synthetic fixtures. They give no assurance about any particular live site.
 
-An earlier 0.2.0a3 build ran installation and recovery checks in
-an emulated x86-64 Linux environment with CPython 3.12, 3.13 and 3.14.
-The 0.2.0a4 runtime changes reservation handling. That earlier result
-does not qualify this release. Linux verification awaits a full CI run.
+On 28 December 2026, [GitHub Actions](https://github.com/juhyeonglee0409/gunsmith/actions/runs/52227964745)
+passed all six jobs for the [0.2.0a4 source snapshot](https://github.com/juhyeonglee0409/gunsmith/commit/1d894ff6d6b8ed02bc680161f2d7b2126a9b286f).
+The matrix paired macOS 15 on Apple silicon and Ubuntu 24.04 on x86-64
+with CPython 3.12, 3.13 and 3.14. The macOS 3.14 job ran on a second
+attempt after the first was cancelled while waiting for a runner.
+
+Each job tested the source, wheel and source distribution in base and web
+environments. All 24 archive installations matched the input digests below
+and passed the recovery demo. Linux and the web connector remain experimental.
 No Windows support is claimed.
 
 ## Archive digests

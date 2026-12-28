@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.2.0a4 · Unreleased
+## 0.2.0a4 · Source snapshot · 2026-12-28
+
+The [initial publication](https://github.com/juhyeonglee0409/gunsmith/tree/1d894ff6d6b8ed02bc680161f2d7b2126a9b286f)
+covered source only.
 
 - Lead with macOS on Apple silicon. Linux x86-64 is experimental.
 - Demonstrate interruption during page 7 of a ten-page local catalog.
