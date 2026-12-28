@@ -1,0 +1,78 @@
+name: Check source and packages
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  local-catalog:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        python: ["3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build archives and verify local fixtures
+        env:
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+          PIP_NO_CACHE_DIR: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="$(pwd -P)"
+          OUT="$(mktemp -d "${TMPDIR:-/tmp}/gunsmith.XXXXXXXX")"
+          OUT="$(cd -P "$OUT" && pwd -P)"
+          python -m venv "$OUT/build"
+          "$OUT/build/bin/python" -m pip install --only-binary=:all: build==1.5.0 setuptools==81.0.0
+          "$OUT/build/bin/python" -IB scripts/build_artifacts.py "$OUT/dist"
+          cd "$OUT"
+          export HOME="$OUT/home" TMPDIR="$OUT/tmp"
+          mkdir -p "$HOME" "$TMPDIR"
+          printf '### Source commit `%s`\n\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          python -IBS "$ROOT/core/tests/runner_checks.py"
+          python -IBS "$ROOT/core/tests/run.py" source base --jobs 2 --report "$OUT/source-base.json"
+          python -m venv "$OUT/source-web"
+          srcpy="$OUT/source-web/bin/python"
+          python -IB - "$ROOT" > "$OUT/web.txt" <<'PY'
+          import pathlib, sys, tomllib
+          config = pathlib.Path(sys.argv[1]) / "core/pyproject.toml"
+          web = tomllib.loads(config.read_text())["project"]["optional-dependencies"]["web"]
+          print(*web, sep="\n")
+          PY
+          "$srcpy" -m pip install --only-binary=:all: -r "$OUT/web.txt"
+          "$srcpy" -m pip check
+          "$srcpy" -IB "$ROOT/core/tests/run.py" source web --jobs 2 --report "$OUT/source-web.json"
+          printf '%s\n' '- Source base and web suites passed.' >> "$GITHUB_STEP_SUMMARY"
+          wheels=("$OUT"/dist/*.whl)
+          sdists=("$OUT"/dist/*.tar.gz)
+          [[ "${#wheels[@]}" == 1 && "${#sdists[@]}" == 1 && -f "${wheels[0]}" && -f "${sdists[0]}" ]]
+          for lane in base web; do
+            extra=""
+            demo=("$ROOT/scripts/check_install.py")
+            if [[ "$lane" == web ]]; then
+              extra="[web]"
+              demo+=(--web)
+            fi
+            for artifact in "${wheels[0]}" "${sdists[0]}"; do
+              label="$lane-${artifact##*.}"
+              python -m venv "$OUT/$label"
+              py="$OUT/$label/bin/python"
+              "$py" -m pip install --only-binary=:all: "$artifact$extra"
+              "$py" -m pip check
+              "$py" -IB "${demo[@]}"
+              "$py" -IB "$ROOT/core/tests/run.py" installed "$lane" --jobs 2 --report "$OUT/$label.json"
+              "$py" -IB "$ROOT/scripts/check_release.py" "$lane" "$artifact" "$OUT/$label.json" \
+                | tee -a "$GITHUB_STEP_SUMMARY"
+            done
+          done

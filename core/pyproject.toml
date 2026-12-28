@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools==81.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gunsmith-core"
+dynamic = ["version"]
+description = "Resume interrupted collection jobs and verify saved records against expected IDs"
+readme = "README.md"
+requires-python = ">=3.12"
+license-files = ["LICENSE", "NOTICE"]
+license = "MIT"
+authors = [{name = "Isaac"}]
+maintainers = [{name = "juhyeonglee0409"}]
+keywords = ["resumable", "collection", "data-quality", "recovery"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: POSIX",
+]
+dependencies = []
+
+[project.optional-dependencies]
+web = [
+  "scrapling[fetchers]==0.5.4",
+  "curl_cffi==0.17.1",
+  "Protego==0.7.0",
+  "anyio==4.16.0",
+]
+
+[project.urls]
+Repository = "https://github.com/juhyeonglee0409/gunsmith"
+Documentation = "https://github.com/juhyeonglee0409/gunsmith/blob/main/docs/recovery.md"
+Issues = "https://github.com/juhyeonglee0409/gunsmith/issues"
+Security = "https://github.com/juhyeonglee0409/gunsmith/security/policy"
+Changelog = "https://github.com/juhyeonglee0409/gunsmith/blob/main/CHANGELOG.md"
+
+[project.scripts]
+gunsmith = "gunsmith_core.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "gunsmith_core.__version__"}
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = false
+packages = []
+# Dotted modules include the two parent __init__.py files.
+py-modules = [
+  "gunsmith_core.__main__",
+  "gunsmith_core._operator",
+  "gunsmith_core.checks",
+  "gunsmith_core.clock",
+  "gunsmith_core.connector",
+  "gunsmith_core.connectors.web_scrapling",
+  "gunsmith_core.deletion",
+  "gunsmith_core.demo",
+  "gunsmith_core._demo_check",
+  "gunsmith_core.engines",
+  "gunsmith_core.envelope",
+  "gunsmith_core.files",
+  "gunsmith_core.job",
+  "gunsmith_core.keys",
+  "gunsmith_core.ledger",
+  "gunsmith_core.optout",
+  "gunsmith_core.outcomes",
+  "gunsmith_core.policy",
+  "gunsmith_core.robots",
+  "gunsmith_core.runner",
+  "gunsmith_core.secrets",
+  "gunsmith_core.site_waits",
+  "gunsmith_core.state",
+]

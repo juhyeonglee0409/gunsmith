@@ -1,0 +1,27 @@
+global-exclude *
+include MANIFEST.in LICENSE NOTICE README.md pyproject.toml
+include src/gunsmith_core/__init__.py
+include src/gunsmith_core/__main__.py
+include src/gunsmith_core/_operator.py
+include src/gunsmith_core/checks.py
+include src/gunsmith_core/clock.py
+include src/gunsmith_core/connector.py
+include src/gunsmith_core/connectors/__init__.py
+include src/gunsmith_core/connectors/web_scrapling.py
+include src/gunsmith_core/deletion.py
+include src/gunsmith_core/demo.py
+include src/gunsmith_core/_demo_check.py
+include src/gunsmith_core/engines.py
+include src/gunsmith_core/envelope.py
+include src/gunsmith_core/files.py
+include src/gunsmith_core/job.py
+include src/gunsmith_core/keys.py
+include src/gunsmith_core/ledger.py
+include src/gunsmith_core/optout.py
+include src/gunsmith_core/outcomes.py
+include src/gunsmith_core/policy.py
+include src/gunsmith_core/robots.py
+include src/gunsmith_core/runner.py
+include src/gunsmith_core/secrets.py
+include src/gunsmith_core/site_waits.py
+include src/gunsmith_core/state.py

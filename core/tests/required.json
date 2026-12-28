@@ -1,0 +1,37 @@
+{
+  "base": {
+    "test_charsets.py": 131,
+    "test_checks.py": 294,
+    "test_contract.py": 211,
+    "test_corrections.py": 88,
+    "test_findings.py": 131,
+    "test_milestone.py": 311,
+    "test_pacing.py": 3,
+    "test_parts.py": 87,
+    "test_recheck.py": 137,
+    "test_recovery.py": 89,
+    "test_resume.py": 57,
+    "test_reuse.py": 39,
+    "test_rules.py": 108,
+    "test_rulings.py": 191,
+    "test_shared_grant.py": 36,
+    "test_transport_slot.py": 45
+  },
+  "web": {
+    "test_scrapling.py": 100,
+    "test_scrapling_charsets.py": 131,
+    "test_scrapling_checks.py": 294,
+    "test_scrapling_contract.py": 211,
+    "test_scrapling_corrections.py": 88,
+    "test_scrapling_findings.py": 131,
+    "test_scrapling_http2.py": 12,
+    "test_scrapling_milestone.py": 311,
+    "test_scrapling_phase.py": 16,
+    "test_scrapling_recheck.py": 137,
+    "test_scrapling_recovery.py": 89,
+    "test_scrapling_resume.py": 57,
+    "test_scrapling_reuse.py": 39,
+    "test_scrapling_rules.py": 108,
+    "test_scrapling_rulings.py": 191
+  }
+}

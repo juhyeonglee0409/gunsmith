@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+web-env/
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.pem
+*.key
+/evidence/
+/web-evidence/
+.DS_Store
